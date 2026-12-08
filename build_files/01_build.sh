@@ -23,6 +23,19 @@ curl -fsSL https://pkg.claude-desktop-debian.dev/rpm/claude-desktop-unofficial.r
 dnf5 -y install claude-desktop-unofficial
 rm -f /etc/yum.repos.d/claude-desktop-unofficial.repo
 
+# Rex (Superlogical) — terminal multiplexer server/CLI; official signed RPM repo
+cat > /etc/yum.repos.d/rex.repo <<'EOF'
+[rex]
+name=Rex (stable)
+baseurl=https://pkgs.superlogical.com/rex/rpm/stable/$basearch
+enabled=1
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=https://pkgs.superlogical.com/rex/keys/rex.asc
+EOF
+dnf5 -y install rex
+rm -f /etc/yum.repos.d/rex.repo
+
 # systemctl enable incus.socket
 
 # Enable the socket for on-demand start
