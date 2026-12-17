@@ -9,6 +9,12 @@ set -ouex pipefail
 
 dnf5 install -y --refresh --enablerepo=terra vicinae
 
+# Luciole file manager (Noctalia) from Terra, as a secondary to Nautilus.
+# GNOME's mimeapps already keeps Nautilus as the folder default; drop Luciole's
+# FileManager1 D-Bus service so "Show in Folder" keeps opening Nautilus too.
+dnf5 install -y --enablerepo=terra luciole
+rm /usr/share/dbus-1/services/dev.noctalia.luciole.FileManager1.service
+
 # Latest uupd from Terra (firmware updates) — base image may lag behind
 dnf5 -y upgrade --enablerepo=terra uupd
 
