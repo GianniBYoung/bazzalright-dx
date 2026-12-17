@@ -1,0 +1,8 @@
+// Let gianni run `systemctl reboot` without authentication.
+polkit.addRule(function(action, subject) {
+    if ((action.id == "org.freedesktop.login1.reboot" ||
+         action.id == "org.freedesktop.login1.reboot-multiple-sessions") &&
+        subject.user == "gianni") {
+        return polkit.Result.YES;
+    }
+});
