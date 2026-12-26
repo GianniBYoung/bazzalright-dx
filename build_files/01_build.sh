@@ -15,6 +15,12 @@ dnf5 install -y --refresh --enablerepo=terra vicinae
 dnf5 install -y --enablerepo=terra luciole
 rm /usr/share/dbus-1/services/dev.noctalia.luciole.FileManager1.service
 
+# Umbriel compositor + Noctalia shell, as a second login session next to GNOME.
+# Session defaults live in system_files/etc/xdg.
+dnf5 install -y --enablerepo=terra umbriel noctalia
+# Reuse GNOME's default apps in Umbriel; otherwise folders open in Disk Usage Analyzer.
+ln -s gnome-mimeapps.list /usr/share/applications/umbriel-mimeapps.list
+
 # Latest uupd from Terra (firmware updates) — base image may lag behind
 dnf5 -y upgrade --enablerepo=terra uupd
 

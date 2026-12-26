@@ -1,0 +1,3 @@
+# Umbriel sessions have no other polkit agent, so GUI password prompts need this.
+[shell]
+polkit_agent = true
