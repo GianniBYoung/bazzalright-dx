@@ -1,0 +1,12 @@
+# Image defaults for Umbriel. A ~/.config/umbriel/config.toml replaces this file;
+# copy it there to customise.
+
+[include]
+files = ["/usr/share/umbriel/config.toml"]
+
+[general]
+autostart = ["noctalia"]
+
+[keybinds]
+# The packaged config spawns kitty, which isn't installed; use the default terminal.
+"Mod+Return" = { action = "spawn xdg-terminal-exec", repeat = false }
