@@ -79,3 +79,43 @@ OPENLOGI_TAG=$(curl -fsSLI -o /dev/null -w '%{url_effective}' https://github.com
 curl -fLo /tmp/openlogi.rpm "https://github.com/AprilNEA/OpenLogi/releases/download/${OPENLOGI_TAG}/openlogi-${OPENLOGI_TAG}-linux-amd64.rpm"
 dnf5 -y --setopt=tsflags=noscripts install /tmp/openlogi.rpm
 rm -f /tmp/openlogi.rpm
+
+### Remove unused Bazzite packages
+# Keep: scx-*, bpftune, btrfs tools and printing.
+REMOVE=(
+    # gamescope, input remapping, handheld/Framework tools, Waydroid
+    terra-gamescope terra-gamescope-libs ScopeBuddy
+    input-remapper
+    fw-fanctrl fw-ectool framework-system
+    jupiter-sd-mounting-btrfs ryzenadj
+    waydroid waydroid-selinux
+
+    # Steam Deck wallpapers and Nautilus "Add to Steam"
+    steamdeck-gnome-presets steamdeck-backgrounds
+
+    # Firmware for hardware this machine doesn't have (AMD GPU, Realtek network)
+    nvidia-gpu-firmware qcom-wwan-firmware mt7xxx-firmware atheros-firmware
+    brcmfmac-firmware libertas-firmware tiwilink-firmware nxpwireless-firmware
+    cirrus-audio-firmware
+
+    # Intel GPU/compute, CPU daemons and firmware
+    intel-opencl libva-intel-media-driver intel-gmmlib intel-igc intel-igc-libs
+    thermald intel-lpmd mcelog
+    intel-audio-firmware intel-gpu-firmware intel-npu-firmware intel-vsc-firmware
+    iwlbluetooth-firmware iwlwifi-mld-firmware iwlwifi-mvm-firmware
+    iwlwifi-dvm-firmware iwlegacy-firmware
+
+    # Static CJK fonts; the variable version stays
+    google-noto-sans-cjk-fonts
+
+    # VM guest tools
+    open-vm-tools open-vm-tools-desktop virtualbox-guest-additions
+    qemu-guest-agent spice-vdagent
+    hyperv-daemons hyperv-daemons-license hypervfcopyd hypervkvpd hypervvssd
+)
+# Skip packages Bazzite has already dropped. Use rpm rather than dnf so the build
+# fails, instead of silently removing dependents, if something starts needing one.
+mapfile -t INSTALLED < <(rpm -qa --qf '%{NAME}.%{ARCH}\n' "${REMOVE[@]}")
+if ((${#INSTALLED[@]})); then
+    rpm --erase "${INSTALLED[@]}"
+fi
